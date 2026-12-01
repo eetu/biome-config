@@ -53,7 +53,8 @@ through it):
 
 Each preset is self-contained: Biome does not apply an `extends` inside an
 extended config, so `react.json` and `svelte.json` repeat `base.json`, and a test
-keeps them in sync.
+keeps them in sync. The presets carry no `$schema`: Biome compares it with the
+running version and prints a notice in every project on another one.
 
 The presets leave `vcs` off: `vcs.useIgnoreFile` fails outright when the config's
 folder has no `.gitignore`. A project that checks its whole tree lists exclusions

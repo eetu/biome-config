@@ -5,6 +5,11 @@ versions follow semver.
 
 ## [Unreleased]
 
+### Fixed
+
+- Projects on a Biome version other than 2.5.15 no longer get a "schema version
+  does not match" notice from the presets.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
