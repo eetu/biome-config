@@ -5,6 +5,8 @@ versions follow semver.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - **`@anarkisti/biome-config/svelte`** — the base plus Biome's full Svelte
@@ -37,5 +39,6 @@ Requires `@biomejs/biome` 2.5 or later.
   interaction rules (`noStaticElementInteractions`, `useKeyWithClickEvents`,
   `useSemanticElements`, `noSvgWithoutTitle`, `noAutofocus`, `useMediaCaption`).
 
-[Unreleased]: https://github.com/eetu/biome-config/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/eetu/biome-config/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/eetu/biome-config/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/eetu/biome-config/releases/tag/v1.0.0
