@@ -19,7 +19,7 @@ const check = (args: string[], cwd = root): Diagnostic[] => {
   return JSON.parse(result.stdout).diagnostics;
 };
 
-const lint = (preset: "base" | "react", file: string) =>
+const lint = (preset: "base" | "react" | "svelte", file: string) =>
   check([`--config-path=${preset}.json`, fixture(file)]).map((d) => d.category);
 
 const readJson = (file: string) => JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -31,12 +31,12 @@ const leaves = (value: unknown, path = ""): [string, unknown][] =>
     : [[path, value]];
 
 describe("presets", () => {
-  // Biome does not apply an `extends` inside an extended config, so react.json
+  // Biome does not apply an `extends` inside an extended config, so each preset
   // repeats the base rather than extending it.
-  it("react carries every base setting", () => {
-    const react = new Map(leaves(readJson("react.json")));
+  it.each(["react", "svelte"])("%s carries every base setting", (preset) => {
+    const settings = new Map(leaves(readJson(`${preset}.json`)));
     for (const [path, value] of leaves(readJson("base.json"))) {
-      expect(react.get(path), path).toEqual(value);
+      expect(settings.get(path), path).toEqual(value);
     }
   });
 
@@ -111,5 +111,21 @@ describe("react", () => {
     expect(lint("react", "routes/page.tsx")).not.toContain(rule);
     expect(lint("react", "harness-shaped.tsx")).toContain(rule);
     expect(lint("react", "harness.test.tsx")).not.toContain(rule);
+  });
+});
+
+describe("svelte", () => {
+  it("formats components like prettier-plugin-svelte", () => {
+    expect(lint("svelte", "svelte-format-valid.svelte")).toEqual([]);
+  });
+
+  it("counts names used only in markup as used", () => {
+    expect(lint("svelte", "svelte-markup-usage-valid.svelte")).toEqual([]);
+  });
+
+  it("errors on unused imports in a component", () => {
+    expect(lint("svelte", "svelte-unused-imports-invalid.svelte")).toContain(
+      "lint/correctness/noUnusedImports",
+    );
   });
 });

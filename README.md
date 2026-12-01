@@ -1,7 +1,7 @@
 # @anarkisti/biome-config
 
 Shared [Biome](https://biomejs.dev) configuration — formatter, linter and import
-sorting in one tool — for Node, React and plain web projects. Biome does not
+sorting in one tool — for Node, React, Svelte and plain web projects. Biome does not
 depend on the `typescript` package, so it never holds back a TypeScript upgrade.
 
 ## Install
@@ -18,6 +18,7 @@ through it):
 ```jsonc
 { "extends": ["@anarkisti/biome-config"] }       // Node and plain web projects
 { "extends": ["@anarkisti/biome-config/react"] } // React
+{ "extends": ["@anarkisti/biome-config/svelte"] } // Svelte and SvelteKit
 ```
 
 ```jsonc
@@ -51,8 +52,8 @@ through it):
     tests never hot-reload.
 
 Each preset is self-contained: Biome does not apply an `extends` inside an
-extended config, so `react.json` repeats `base.json`, and a test keeps the two
-in sync.
+extended config, so `react.json` and `svelte.json` repeat `base.json`, and a test
+keeps them in sync.
 
 The presets leave `vcs` off: `vcs.useIgnoreFile` fails outright when the config's
 folder has no `.gitignore`. A project that checks its whole tree lists exclusions
@@ -64,8 +65,19 @@ apply alongside the preset's.
 
 ## Svelte
 
-Svelte apps stay on `@anarkisti/eslint-config`, since `svelte-check` holds them
-at TypeScript 6 either way. Biome 2.5's experimental Svelte support compiled to
-identical components across the fleet with `html.formatter.whitespaceSensitivity:
-"strict"`, and needs `noUnusedVariables` off for `*.svelte` (it misses variables
-used only in markup).
+`/svelte` turns on Biome's full support for `.svelte` files (experimental in
+Biome): markup, `<script>` and `<style>` are formatted as prettier-plugin-svelte
+formats them, and linted with the base rules. It needs Biome 2.6.2 or later;
+earlier versions report variables used only through `class:` and `style:`
+shorthands as unused.
+
+- Whitespace is `strict`: the formatter only moves a line break where whitespace
+  already was, so components compile to the same output.
+- `src/app.html` is formatted and linted too, its inline `<script>` included.
+- Biome's Svelte lint rules are all in `nursery` and stay off: a rule's promotion
+  out of nursery would break the preset. A project can turn one on itself, such
+  as `nursery.useSvelteKitResolve`.
+- Linting covers less than `eslint-plugin-svelte`'s recommended set (no
+  `no-unused-props`, `prefer-writable-derived`, `require-store-reactive-access`).
+  `svelte-check` still type-checks; for TypeScript 7 it runs with `--tsgo` beside
+  TypeScript 6.
