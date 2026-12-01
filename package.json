@@ -1,7 +1,7 @@
 {
   "name": "@anarkisti/biome-config",
   "version": "1.0.0",
-  "description": "Shared Biome configuration for Node, React and plain web projects",
+  "description": "Shared Biome configuration for Node, React, Svelte and plain web projects",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -11,12 +11,14 @@
   "files": [
     "base.json",
     "react.json",
+    "svelte.json",
     "README.md",
     "CHANGELOG.md"
   ],
   "exports": {
     ".": "./base.json",
     "./react": "./react.json",
+    "./svelte": "./svelte.json",
     "./package.json": "./package.json"
   },
   "scripts": {

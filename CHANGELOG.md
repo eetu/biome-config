@@ -5,6 +5,17 @@ versions follow semver.
 
 ## [Unreleased]
 
+### Added
+
+- **`@anarkisti/biome-config/svelte`** — the base plus Biome's full Svelte
+  support: components formatted as prettier-plugin-svelte does, and linted.
+  Needs Biome 2.6.2 or later.
+
+### Fixed
+
+- Biome 2.6 no longer reports the presets' `linter.rules.recommended` as
+  deprecated.
+
 ## [1.0.0] - 2026-10-04
 
 Shared Biome configuration — formatter, linter and import sorting — replacing
