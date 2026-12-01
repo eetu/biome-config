@@ -5,6 +5,8 @@ versions follow semver.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-01
+
 ### Fixed
 
 - Projects on a Biome version other than 2.5.15 no longer get a "schema version
@@ -44,6 +46,7 @@ Requires `@biomejs/biome` 2.5 or later.
   interaction rules (`noStaticElementInteractions`, `useKeyWithClickEvents`,
   `useSemanticElements`, `noSvgWithoutTitle`, `noAutofocus`, `useMediaCaption`).
 
-[Unreleased]: https://github.com/eetu/biome-config/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/eetu/biome-config/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/eetu/biome-config/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/eetu/biome-config/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/eetu/biome-config/releases/tag/v1.0.0
