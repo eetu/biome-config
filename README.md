@@ -28,7 +28,7 @@ Then add a `biome.json` next to the project's `package.json`:
 | React             | `@anarkisti/biome-config/react`  |
 | Svelte, SvelteKit | `@anarkisti/biome-config/svelte` |
 
-And the scripts in `package.json`:
+Add the scripts to `package.json`:
 
 ```json
 "scripts": {
