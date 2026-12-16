@@ -18,7 +18,7 @@ Then add a `biome.json` next to the project's `package.json`:
 ```jsonc
 {
   "extends": ["@anarkisti/biome-config"],
-  "files": { "includes": ["**", "!dist"] },
+  "files": { "includes": ["**", "!dist"] }
 }
 ```
 
