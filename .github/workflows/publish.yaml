@@ -22,6 +22,8 @@ jobs:
         run: git merge-base --is-ancestor ${{ github.sha }} origin/main
       - name: Verify tag matches package.json version
         run: test "v$(node -p "require('./package.json').version")" = "${{ github.ref_name }}"
+      - name: CHANGELOG.md has the version's notes
+        uses: eetu/actions/release-notes@22105e17aed5ade37e93ccb2c670477aa0076109 # v1.0.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "lts/*"
@@ -32,3 +34,16 @@ jobs:
           VERSION=$(node -p "require('./package.json').version")
           if [[ "$VERSION" == *-* ]]; then TAG=rc; else TAG=latest; fi
           npm publish --provenance --access public --tag "$TAG"
+
+  # The GitHub release, its notes CHANGELOG.md's section for the version and its compare link.
+  github-release:
+    name: GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: eetu/actions/release-notes@22105e17aed5ade37e93ccb2c670477aa0076109 # v1.0.0
+        with:
+          create: true
